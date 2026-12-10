@@ -93,16 +93,26 @@ function VisualizationPlayer({
     ...traceSteps.flatMap((entry) => entry.chart?.map(({ value }) => value) ?? []),
   );
 
-  const applyCustomInput = () => {
-    const result = definition.parseInput(raw);
+  const applyInput = (value: string) => {
+    const result = definition.parseInput(value);
     if (!result.ok) {
       setError(result.error);
-      return;
+      return false;
     }
     setError(null);
     player.reset();
     setInput(result.input);
-    setCustomOpen(false);
+    setRaw(value);
+    return true;
+  };
+
+  const applyCustomInput = () => {
+    if (applyInput(raw)) setCustomOpen(false);
+  };
+
+  const applyExample = (value: string) => {
+    setCustomOpen(true);
+    applyInput(value);
   };
 
   const restoreDefault = () => {
@@ -264,6 +274,27 @@ function VisualizationPlayer({
           <span role="status" className="break-all text-xs text-muted-foreground">
             {linkFeedback}
           </span>
+        </div>
+      )}
+
+      {definition.examples && definition.examples.length > 0 && (
+        <div
+          role="group"
+          aria-label="Try a named example"
+          className="flex flex-wrap items-center gap-2"
+        >
+          <span className="text-xs font-medium text-muted-foreground">Examples</span>
+          {definition.examples.map((example) => (
+            <Button
+              key={example.label}
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={() => applyExample(example.input)}
+            >
+              {example.label}
+            </Button>
+          ))}
         </div>
       )}
 

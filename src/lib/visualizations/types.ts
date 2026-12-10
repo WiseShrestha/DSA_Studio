@@ -55,6 +55,11 @@ export interface ExampleWalkthrough {
   steps: string[];
 }
 
+export interface VisualizationExample {
+  label: string;
+  input: string;
+}
+
 export interface VisualizationTheory {
   overview: string;
   principles: string[];
@@ -72,6 +77,7 @@ interface VisualizationBase {
   algorithm: string;
   description: string;
   inputHint: string;
+  examples?: VisualizationExample[];
   defaultValueText: string;
   theory: VisualizationTheory;
 }
@@ -122,4 +128,6 @@ export type TraceVisualizationDefinition = VisualizationBase & {
 };
 
 export type VisualizationDefinition =
-  GraphVisualizationDefinition | SortingVisualizationDefinition | TraceVisualizationDefinition;
+  | GraphVisualizationDefinition
+  | SortingVisualizationDefinition
+  | TraceVisualizationDefinition;

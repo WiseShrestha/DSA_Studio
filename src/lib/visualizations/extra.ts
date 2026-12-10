@@ -96,6 +96,10 @@ export const EXTRA_VISUALIZATIONS: VisualizationDefinition[] = [
     inputHint: "Enter target | sorted values, for example 4 | -2, 0, 4, 9.",
     defaultInput: BINARY_SEARCH_INPUT,
     defaultValueText: `7 | ${formatSortingInput(BINARY_SEARCH_INPUT)}`,
+    examples: [
+      { label: "Absent target — see the range close", input: "5 | -8, -3, 0, 4, 7, 14, 19" },
+      { label: "Duplicates — find one matching index", input: "4 | -2, 0, 4, 4, 9" },
+    ],
     parseInput: parseBinarySearchInput,
     generateSteps: generateBinarySearchSteps,
     theory: {

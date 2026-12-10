@@ -20,7 +20,12 @@ import {
   spiral,
   trie,
 } from "./trace-structures.ts";
-import type { TraceInput, TraceStep, TraceVisualizationDefinition } from "./types.ts";
+import type {
+  TraceInput,
+  TraceStep,
+  TraceVisualizationDefinition,
+  VisualizationExample,
+} from "./types.ts";
 
 interface Lesson {
   id: string;
@@ -28,6 +33,7 @@ interface Lesson {
   name: string;
   description: string;
   insight: string;
+  examples?: VisualizationExample[];
   input: string;
   hint: string;
   code: string[];
@@ -47,6 +53,7 @@ function defineLesson(lesson: Lesson): TraceVisualizationDefinition {
     kind: "trace",
     description: lesson.description,
     inputHint: lesson.hint,
+    ...(lesson.examples ? { examples: lesson.examples } : {}),
     defaultValueText: lesson.input,
     defaultInput: { steps },
     parseInput(raw) {
@@ -133,6 +140,9 @@ export const TRACE_VISUALIZATIONS = [
     description: "Find the highest sum over any contiguous portion of an array in one pass.",
     insight:
       "A negative running sum makes every future extension worse than starting fresh at the next position.",
+    examples: [
+      { label: "All negative — the largest value still wins", input: "-8, -3, -6, -2, -5" },
+    ],
     input: "-2, 3, -1, 5, -6, 2",
     hint: "1–12 integers, separated by commas.",
     code: [
